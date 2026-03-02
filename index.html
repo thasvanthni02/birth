@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  text-align: center;
+  position: relative;
+}
+
+img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 8px solid white;
+  box-shadow: 0 0 50px white;
+  animation: zoom 3s infinite alternate;
+}
+
+@keyframes zoom {
+  from {transform: scale(1);}
+  to {transform: scale(1.1);}
+}
+
+h1 {
+  font-size: 50px;
+  color: gold;
+  text-shadow: 0 0 20px red, 0 0 40px white;
+  animation: glow 2s infinite alternate;
+  margin-bottom: 20px;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 10px #fff;}
+  to {text-shadow: 0 0 40px #ff0000;}
+}
+
+/* Name Animation */
+.name-left, .name-right {
+  position: absolute;
+  top: 20%;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  opacity: 0;
+}
+
+.name-left {
+  left: -300px;
+  animation: slideLeft 3s forwards;
+}
+
+.name-right {
+  right: -300px;
+  animation: slideRight 3s forwards;
+}
+
+@keyframes slideLeft {
+  to { left: 5%; opacity: 1; }
+}
+
+@keyframes slideRight {
+  to { right: 5%; opacity: 1; }
+}
+
+/* Big Heart */
+.heart {
+  font-size: 80px;
+  margin-top: 20px;
+  animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Firework */
+.firework {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 2s infinite;
+}
+
+@keyframes explode {
+  0% {transform: scale(1); opacity: 1;}
+  100% {transform: scale(10); opacity: 0;}
+}
+
+/* Overlay */
+#overlay {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.8);
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+#overlay h2 {
+  color:white;
+  font-size:30px;
+  text-align:center;
+}
+
+.message {
+  font-size: 30px;
+  color: #a76485;  /* pink color */
+  margin-top: 20px;
+  text-shadow: 0 0 10px white, 0 0 20px red;
+  animation: messageGlow 2s infinite alternate;
+}
+
+@keyframes messageGlow {
+  from {text-shadow: 0 0 5px white;}
+  to {text-shadow: 0 0 20px #ff69b4;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgmusic" loop>
+  <source src="https://thasvanthni02.github.io/audio/" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div class="name-left">Thasu</div>
+<div class="name-right">Bala</div>
+
+<h1> HAPPIEST BIRTHDAY TO MY HERO ❤️🎉</h1>
+
+<img src="1000070875.jpg">
+
+<div class="heart">❤️</div>
+<div class="message">You are my everything dah kuttymahh, love youu dahh thangapilla 💖</div>
+
+<div class="firework" style="top:10%; left:20%;"></div>
+<div class="firework" style="top:50%; left:80%;"></div>
+<div class="firework" style="top:80%; left:30%;"></div>
+
+</div>
+
+<script>
+// Tap overlay to start music + hide overlay
+document.getElementById("overlay").addEventListener("click", function() {
+    this.style.display = "none";
+    document.getElementById("bgmusic").play();
+});
+</script>
+
+</body>
+</html>
